@@ -57,6 +57,17 @@ class Settings(BaseSettings):
         case_sensitive=True,
     )
 
+    from pydantic import model_validator
+
+    @model_validator(mode='after')
+    def validate_production_settings(self) -> 'Settings':
+        if self.ENVIRONMENT == "production":
+            if self.DEBUG:
+                raise ValueError("DEBUG must be False in production")
+            if "change-this" in self.SECRET_KEY or self.SECRET_KEY == "your-secret-key-change-this-in-production":
+                raise ValueError("SECRET_KEY must be changed in production")
+        return self
+
 
 @lru_cache()
 def get_settings() -> Settings:

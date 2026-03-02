@@ -61,6 +61,8 @@ def add_inventory_item(
 @router.get("", response_model=List[InventoryResponse])
 def get_inventory_items(
     mess_id: int,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=100),
     category: Optional[str] = None,
     low_stock_only: bool = False,
     current_user: User = Depends(get_current_user),
@@ -85,7 +87,7 @@ def get_inventory_items(
     if low_stock_only:
         query = query.filter(Inventory.is_low_stock == True)
     
-    items = query.order_by(Inventory.item_name).all()
+    items = query.order_by(Inventory.item_name).offset(skip).limit(limit).all()
     return items
 
 

@@ -6,8 +6,8 @@ from app.config import settings
 from app.database import engine, Base
 from app.api.v1 import auth, meals, expenses, duties, inventory, dashboard
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+# Use Alembic for migrations instead of create_all
+# Base.metadata.create_all(bind=engine)
 
 # Create FastAPI app
 app = FastAPI(
@@ -26,6 +26,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Rate limiting middleware
+from app.middleware.rate_limit import RateLimiterMiddleware
+app.add_middleware(RateLimiterMiddleware)
 
 # Include routers
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["Authentication"])

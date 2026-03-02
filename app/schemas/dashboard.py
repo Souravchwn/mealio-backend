@@ -10,6 +10,8 @@ from app.schemas.duty import DutyRotationResponse
 from app.schemas.inventory import InventoryResponse
 
 
+from decimal import Decimal
+
 class DashboardSummary(BaseModel):
     """Schema for dashboard summary."""
     mess_id: int
@@ -21,8 +23,8 @@ class DashboardSummary(BaseModel):
     this_month_meals: int
     
     # Expense summary
-    this_month_expenses: float
-    meal_rate: float
+    this_month_expenses: Decimal
+    meal_rate: Decimal
     user_balance: UserBalanceResponse
     
     # Duty summary

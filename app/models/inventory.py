@@ -1,7 +1,7 @@
 """Inventory model."""
 
 from datetime import datetime
-from sqlalchemy import Boolean, Column, DateTime, Integer, String, Float, Text, ForeignKey, Enum
+from sqlalchemy import Boolean, Column, DateTime, Integer, String, Numeric, Text, ForeignKey, Enum
 from sqlalchemy.orm import relationship
 import enum
 
@@ -30,11 +30,11 @@ class Inventory(Base):
     # Item details
     item_name = Column(String(255), nullable=False, index=True)
     category = Column(String(100), nullable=True)
-    quantity = Column(Float, nullable=False, default=0)
+    quantity = Column(Numeric(12, 2), nullable=False, default=0)
     unit = Column(Enum(InventoryUnit), nullable=False)
     
     # Stock management
-    min_quantity = Column(Float, nullable=False, default=0)
+    min_quantity = Column(Numeric(12, 2), nullable=False, default=0)
     is_low_stock = Column(Boolean, default=False, nullable=False)
     
     # Additional info

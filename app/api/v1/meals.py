@@ -1,7 +1,7 @@
 """Meal attendance API endpoints."""
 
 from typing import List, Optional
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 
@@ -50,7 +50,7 @@ def mark_attendance(
     if existing:
         # Update existing attendance
         existing.is_attending = attendance_data.is_attending
-        existing.updated_at = datetime.utcnow()
+        existing.updated_at = datetime.now(timezone.utc)
         db.commit()
         db.refresh(existing)
         return existing
@@ -74,6 +74,8 @@ def mark_attendance(
 @router.get("/attendance", response_model=List[MealAttendanceResponse])
 def get_attendance(
     mess_id: int,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=100),
     start_date: Optional[date] = None,
     end_date: Optional[date] = None,
     user_id: Optional[int] = None,
@@ -112,7 +114,7 @@ def get_attendance(
     if end_date:
         query = query.filter(MealAttendance.meal_date <= end_date)
     
-    attendances = query.order_by(MealAttendance.meal_date.desc()).all()
+    attendances = query.order_by(MealAttendance.meal_date.desc()).offset(skip).limit(limit).all()
     
     return attendances
 
@@ -154,7 +156,7 @@ def update_attendance(
         attendance.overridden_by_id = current_user.id
         attendance.override_reason = update_data.override_reason
     
-    attendance.updated_at = datetime.utcnow()
+    attendance.updated_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(attendance)
     

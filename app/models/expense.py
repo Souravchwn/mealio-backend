@@ -1,7 +1,7 @@
 """Expense model."""
 
 from datetime import datetime
-from sqlalchemy import Column, DateTime, Integer, String, Float, Text, ForeignKey, Enum
+from sqlalchemy import Column, DateTime, Integer, String, Numeric, Text, ForeignKey, Enum
 from sqlalchemy.orm import relationship
 import enum
 
@@ -28,7 +28,7 @@ class Expense(Base):
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     
     # Expense details
-    amount = Column(Float, nullable=False)
+    amount = Column(Numeric(12, 2), nullable=False)
     category = Column(Enum(ExpenseCategory), nullable=False, index=True)
     description = Column(Text, nullable=False)
     

@@ -63,6 +63,7 @@ def get_dashboard_summary(
     dinner_count = sum(1 for a in today_attendance if a.meal_type == MealType.DINNER)
     
     today_meals = MealSummary(
+        date=today,
         breakfast=breakfast_count,
         lunch=lunch_count,
         dinner=dinner_count,
@@ -84,17 +85,19 @@ def get_dashboard_summary(
     ).scalar() or 0.0
     
     # Meal rate
-    meal_rate = calculate_meal_rate(mess_id, first_day, today, db)
+    meal_rate = calculate_meal_rate(db, mess_id, first_day, today)
     
     # User balance
-    user_balance = calculate_user_balance(mess_id, current_user.id, db)
+    user_balance = calculate_user_balance(db, mess_id, current_user.id)
     user_balance_response = UserBalanceResponse(
         user_id=current_user.id,
         user_name=current_user.full_name,
-        total_meals=user_balance["total_meals"],
-        total_cost=user_balance["total_cost"],
-        total_paid=user_balance["total_paid"],
-        balance=user_balance["balance"]
+        user_expenses=user_balance["user_expenses"],
+        user_meals=user_balance["user_meals"],
+        meal_rate=user_balance["meal_rate"],
+        user_cost=user_balance["user_cost"],
+        balance=user_balance["balance"],
+        status=user_balance["status"]
     )
     
     # Upcoming duties (next 7 days)

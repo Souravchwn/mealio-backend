@@ -1,7 +1,7 @@
 """Duty rotation API endpoints."""
 
 from typing import List
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -76,6 +76,8 @@ def create_duty(
 @router.get("", response_model=List[DutyRotationResponse])
 def get_duties(
     mess_id: int,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=100),
     start_date: date = None,
     end_date: date = None,
     duty_type: DutyType = None,
@@ -110,7 +112,7 @@ def get_duties(
     if user_id:
         query = query.filter(DutyRotation.user_id == user_id)
     
-    duties = query.order_by(DutyRotation.duty_date).all()
+    duties = query.order_by(DutyRotation.duty_date).offset(skip).limit(limit).all()
     
     # Add user names
     for duty in duties:
@@ -214,7 +216,7 @@ def update_duty(
         
         duty.status = duty_data.status
         if duty_data.status == DutyStatus.COMPLETED:
-            duty.completed_at = datetime.utcnow()
+            duty.completed_at = datetime.now(timezone.utc)
     
     # Update notes
     if duty_data.notes is not None:

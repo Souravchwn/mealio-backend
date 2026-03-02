@@ -58,11 +58,13 @@ class UserMealSummary(BaseModel):
     total_meals: int = 0
 
 
+from decimal import Decimal
+
 class MealRateResponse(BaseModel):
     """Schema for meal rate response."""
     mess_id: int
     start_date: date
     end_date: date
-    total_expenses: float
+    total_expenses: Decimal
     total_meals: int
-    meal_rate: float
+    meal_rate: Decimal

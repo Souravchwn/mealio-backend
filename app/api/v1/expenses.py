@@ -1,7 +1,7 @@
 """Expense management API endpoints."""
 
 from typing import List, Optional
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import func
@@ -49,7 +49,7 @@ def add_expense(
         category=expense_data.category,
         description=expense_data.description,
         notes=expense_data.notes,
-        expense_date=expense_data.expense_date or datetime.utcnow(),
+        expense_date=expense_data.expense_date or datetime.now(timezone.utc),
     )
     
     db.add(expense)
@@ -65,6 +65,8 @@ def add_expense(
 @router.get("", response_model=List[ExpenseResponse])
 def get_expenses(
     mess_id: int,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=100),
     start_date: Optional[date] = None,
     end_date: Optional[date] = None,
     category: Optional[ExpenseCategory] = None,
@@ -99,7 +101,7 @@ def get_expenses(
     if user_id:
         query = query.filter(Expense.user_id == user_id)
     
-    expenses = query.order_by(Expense.expense_date.desc()).all()
+    expenses = query.order_by(Expense.expense_date.desc()).offset(skip).limit(limit).all()
     
     # Add user names
     for expense in expenses:
@@ -158,7 +160,7 @@ def update_expense(
     for field, value in update_data.items():
         setattr(expense, field, value)
     
-    expense.updated_at = datetime.utcnow()
+    expense.updated_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(expense)
     

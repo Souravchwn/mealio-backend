@@ -1,6 +1,6 @@
 """Authentication API endpoints."""
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from jose import jwt, JWTError
@@ -55,7 +55,7 @@ async def register(user_data: UserCreate, db: Session = Depends(get_db)):
     
     # Create verification token
     verification_token = create_email_verification_token()
-    verification_expires = datetime.utcnow() + timedelta(hours=settings.EMAIL_VERIFICATION_EXPIRE_HOURS)
+    verification_expires = datetime.now(timezone.utc) + timedelta(hours=settings.EMAIL_VERIFICATION_EXPIRE_HOURS)
     
     # Create new user
     new_user = User(
@@ -108,7 +108,7 @@ async def login(credentials: UserLogin, db: Session = Depends(get_db)):
         )
     
     # Update last login
-    user.last_login = datetime.utcnow()
+    user.last_login = datetime.now(timezone.utc)
     db.commit()
     
     # Create tokens
@@ -141,7 +141,7 @@ async def verify_email(verification: EmailVerification, db: Session = Depends(ge
         )
     
     # Check if token expired
-    if user.email_verification_expires < datetime.utcnow():
+    if user.email_verification_expires < datetime.now(timezone.utc):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Verification token has expired"
@@ -220,7 +220,7 @@ async def forgot_password(request: PasswordResetRequest, db: Session = Depends(g
     
     # Create reset token
     reset_token = create_password_reset_token()
-    reset_expires = datetime.utcnow() + timedelta(hours=1)
+    reset_expires = datetime.now(timezone.utc) + timedelta(hours=1)
     
     user.password_reset_token = reset_token
     user.password_reset_expires = reset_expires
@@ -251,7 +251,7 @@ async def reset_password(reset_data: PasswordReset, db: Session = Depends(get_db
         )
     
     # Check if token expired
-    if user.password_reset_expires < datetime.utcnow():
+    if user.password_reset_expires < datetime.now(timezone.utc):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Reset token has expired"
@@ -289,7 +289,7 @@ async def resend_verification(request: PasswordResetRequest, db: Session = Depen
     
     # Create new verification token
     verification_token = create_email_verification_token()
-    verification_expires = datetime.utcnow() + timedelta(hours=settings.EMAIL_VERIFICATION_EXPIRE_HOURS)
+    verification_expires = datetime.now(timezone.utc) + timedelta(hours=settings.EMAIL_VERIFICATION_EXPIRE_HOURS)
     
     user.email_verification_token = verification_token
     user.email_verification_expires = verification_expires
