@@ -1,0 +1,15 @@
+meta {
+  name: List All Messes
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base_url}}{{api_prefix}}/mess
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

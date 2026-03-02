@@ -1,0 +1,19 @@
+meta {
+  name: Delete Duty
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{base_url}}{{api_prefix}}/duties/:duty_id
+  body: none
+  auth: bearer
+}
+
+params:path {
+  duty_id: 1
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

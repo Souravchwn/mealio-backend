@@ -1,0 +1,26 @@
+meta {
+  name: Create Expense
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/expenses
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "mess_id": 1,
+    "amount": 500.50,
+    "category": "groceries",
+    "description": "Weekly grocery shopping",
+    "notes": "Bought vegetables and rice",
+    "expense_date": "2024-01-15T10:00:00"
+  }
+}

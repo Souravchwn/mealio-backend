@@ -1,0 +1,26 @@
+meta {
+  name: Add Member
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/mess/:mess_id/members
+  body: json
+  auth: bearer
+}
+
+params:path {
+  mess_id: 1
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "user_email": "newmember@example.com",
+    "is_admin": false
+  }
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Create Duty
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/duties
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "mess_id": 1,
+    "user_id": 2,
+    "duty_type": "cooking",
+    "duty_date": "2024-01-15",
+    "notes": "Morning shift"
+  }
+}

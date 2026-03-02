@@ -1,0 +1,28 @@
+meta {
+  name: Update Expense
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}{{api_prefix}}/expenses/:expense_id
+  body: json
+  auth: bearer
+}
+
+params:path {
+  expense_id: 1
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "amount": 550.00,
+    "category": "groceries",
+    "description": "Updated grocery shopping",
+    "notes": "Added fruits to the list"
+  }
+}

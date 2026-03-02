@@ -1,0 +1,25 @@
+meta {
+  name: Join Mess
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/mess/:mess_id/join
+  body: json
+  auth: bearer
+}
+
+params:path {
+  mess_id: 1
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "invite_code": "INVITE123"
+  }
+}

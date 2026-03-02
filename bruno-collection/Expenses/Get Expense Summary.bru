@@ -1,0 +1,24 @@
+meta {
+  name: Get Expense Summary
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}{{api_prefix}}/expenses/summary/:mess_id?start_date=:start_date&end_date=:end_date
+  body: none
+  auth: bearer
+}
+
+params:path {
+  mess_id: 1
+}
+
+params:query {
+  start_date: 2024-01-01
+  end_date: 2024-01-31
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Get My Duties
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}{{api_prefix}}/duties/my-duties?mess_id=:mess_id
+  body: none
+  auth: bearer
+}
+
+params:query {
+  mess_id: 1
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

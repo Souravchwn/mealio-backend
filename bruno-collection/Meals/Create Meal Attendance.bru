@@ -1,0 +1,24 @@
+meta {
+  name: Create Meal Attendance
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/meals/attendance
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "mess_id": 1,
+    "meal_date": "2024-01-15",
+    "meal_type": "lunch",
+    "is_attending": true
+  }
+}

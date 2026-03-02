@@ -1,0 +1,27 @@
+meta {
+  name: Rotate Duties
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}{{api_prefix}}/duties/rotate?mess_id=:mess_id
+  body: json
+  auth: bearer
+}
+
+params:query {
+  mess_id: 1
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "duty_type": "cooking",
+    "start_date": "2024-01-15",
+    "end_date": "2024-01-31"
+  }
+}

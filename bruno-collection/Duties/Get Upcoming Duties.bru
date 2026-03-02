@@ -1,0 +1,23 @@
+meta {
+  name: Get Upcoming Duties
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}{{api_prefix}}/duties/upcoming/:mess_id?days=:days
+  body: none
+  auth: bearer
+}
+
+params:path {
+  mess_id: 1
+}
+
+params:query {
+  days: 7
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
